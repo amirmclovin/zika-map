@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_608a24bdf525e350ceec1b95cbb8a6e6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    <div style="position: fixed; bottom: 30px; left: 30px; z-index: 9999; background: white; padding: 10px; border: 2px solid #444; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.3);">
+<b>Status Legend</b><br>
+<span style="display:inline-block;width:12px;height:12px;background:red;margin-right:6px;"></span> PCD<br>
+<span style="display:inline-block;width:12px;height:12px;background:blue;margin-right:6px;"></span> ACD<br>
+<span style="display:inline-block;width:12px;height:12px;background:orange;margin-right:6px;"></span> PCD KK<br>
+</div>
+    
+            <div class="folium-map" id="map_608a24bdf525e350ceec1b95cbb8a6e6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_608a24bdf525e350ceec1b95cbb8a6e6 = L.map(
+                "map_608a24bdf525e350ceec1b95cbb8a6e6",
+                {
+                    center: [3.200632160634408, 101.71457350215053],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a7883058198c90dd48d47bc093bf60a4 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a7883058198c90dd48d47bc093bf60a4.addTo(map_608a24bdf525e350ceec1b95cbb8a6e6);
+        
+    
+            var feature_group_8676c1d3c853cb5ad9fdf4315a220600 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_247341f21152e2b26e897f37bc113f11 = L.circleMarker(
+                [3.215586656, 101.7158497],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_370ed226d63140efdb041fb5d003ad32 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea48fd57ade83b23a4a24a8bb0281fa8 = $(`<div id="html_ea48fd57ade83b23a4a24a8bb0281fa8" style="width: 100.0%; height: 100.0%;">Nama: MOHAMAD AFIFI NAJIB BIN ALI | Lokaliti: BLOK 1-00-10 SRI LANGKAWI 1 | STATUS: PCD</div>`)[0];
+                popup_370ed226d63140efdb041fb5d003ad32.setContent(html_ea48fd57ade83b23a4a24a8bb0281fa8);
+            
+        
+
+        circle_marker_247341f21152e2b26e897f37bc113f11.bindPopup(popup_370ed226d63140efdb041fb5d003ad32)
+        ;
+
+        
+    
+    
+            var circle_marker_dc9d8f07cd98d538e4347a0f5db38eb7 = L.circleMarker(
+                [3.186283827, 101.7308349],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_2c958b016538f8c0c7499254b2af0ee9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1579a8f2f47eac0a1dafe7ace306e15 = $(`<div id="html_a1579a8f2f47eac0a1dafe7ace306e15" style="width: 100.0%; height: 100.0%;">Nama: NORASHIKIN BINTI MOHAMED  | Lokaliti: BLOK L-16-9 DESA REJANG  TAMAN SETAPAK JAYA SETAPAK | STATUS: PCD</div>`)[0];
+                popup_2c958b016538f8c0c7499254b2af0ee9.setContent(html_a1579a8f2f47eac0a1dafe7ace306e15);
+            
+        
+
+        circle_marker_dc9d8f07cd98d538e4347a0f5db38eb7.bindPopup(popup_2c958b016538f8c0c7499254b2af0ee9)
+        ;
+
+        
+    
+    
+            var circle_marker_21c7e459609a8e5f4352c36b67d4b16b = L.circleMarker(
+                [3.146656863, 101.7106653],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_4d305afeed5d315d50fabda4f55a67db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09e8ac8aa697b748fb6f6a0b1d1ce61f = $(`<div id="html_09e8ac8aa697b748fb6f6a0b1d1ce61f" style="width: 100.0%; height: 100.0%;">Nama: SITI SARAH BALQIS BINTI AZIZ  | Lokaliti: 120-120A JLN BUKIT BINTANG | STATUS: PCD</div>`)[0];
+                popup_4d305afeed5d315d50fabda4f55a67db.setContent(html_09e8ac8aa697b748fb6f6a0b1d1ce61f);
+            
+        
+
+        circle_marker_21c7e459609a8e5f4352c36b67d4b16b.bindPopup(popup_4d305afeed5d315d50fabda4f55a67db)
+        ;
+
+        
+    
+    
+            var circle_marker_667cbc739161734972c1c4ef23cc7e97 = L.circleMarker(
+                [3.200801752, 101.7128862],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_efb6d7421a0fcf82ae48b06329799bb1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a35a5771ed7615277d7a8c3496af933f = $(`<div id="html_a35a5771ed7615277d7a8c3496af933f" style="width: 100.0%; height: 100.0%;">Nama: ELYSHA SAZLYENA | Lokaliti: A-17-3, FLAT DANAU KOTA, SETAPAK | STATUS: PCD</div>`)[0];
+                popup_efb6d7421a0fcf82ae48b06329799bb1.setContent(html_a35a5771ed7615277d7a8c3496af933f);
+            
+        
+
+        circle_marker_667cbc739161734972c1c4ef23cc7e97.bindPopup(popup_efb6d7421a0fcf82ae48b06329799bb1)
+        ;
+
+        
+    
+    
+            var circle_marker_143b4f35b5e455cdd5bc9011e68459da = L.circleMarker(
+                [3.16811094, 101.6937223],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_2be5c251a087932ed8b84b9a7710a9de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd295f88f22d772170c4d37b23957e53 = $(`<div id="html_fd295f88f22d772170c4d37b23957e53" style="width: 100.0%; height: 100.0%;">Nama: JOHNSON /L SAVARIMUTHU  | Lokaliti: northern blok -9-3 BISTARI CONDO JALAN PUTRA 50350 KL | STATUS: PCD</div>`)[0];
+                popup_2be5c251a087932ed8b84b9a7710a9de.setContent(html_fd295f88f22d772170c4d37b23957e53);
+            
+        
+
+        circle_marker_143b4f35b5e455cdd5bc9011e68459da.bindPopup(popup_2be5c251a087932ed8b84b9a7710a9de)
+        ;
+
+        
+    
+    
+            var circle_marker_221e5af971da3e331e6fe2e413a5020d = L.circleMarker(
+                [3.193708322, 101.7174321],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_73611df06572dbc9816c89c1dd433937 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b6c3a23a0962e2f454021cb279445fd = $(`<div id="html_0b6c3a23a0962e2f454021cb279445fd" style="width: 100.0%; height: 100.0%;">Nama: NORSIAH BT MANJUN  | Lokaliti: B-15 KUARTERS BALAI BOMBA DAN PENYELAMAT SETAPAK, JALAN AYER JERNEH, TAMAN AYER PANAS | STATUS: PCD</div>`)[0];
+                popup_73611df06572dbc9816c89c1dd433937.setContent(html_0b6c3a23a0962e2f454021cb279445fd);
+            
+        
+
+        circle_marker_221e5af971da3e331e6fe2e413a5020d.bindPopup(popup_73611df06572dbc9816c89c1dd433937)
+        ;
+
+        
+    
+    
+            var circle_marker_db1daca64c6e4848058b2d8831b53086 = L.circleMarker(
+                [3.180438751, 101.6744631],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_ab0324c93709f80f785bdb7bb00afb86 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_775d7fedab5c3670e776d98c8087511b = $(`<div id="html_775d7fedab5c3670e776d98c8087511b" style="width: 100.0%; height: 100.0%;">Nama: ZULHELMI BIN AHMAD | Lokaliti: A1-10-06 ROYAL DOMAIN SERI PUTRA MAS 2, JALAN PUTRA MAS, OFF JLN KUCHING, 51200 KL | STATUS: PCD</div>`)[0];
+                popup_ab0324c93709f80f785bdb7bb00afb86.setContent(html_775d7fedab5c3670e776d98c8087511b);
+            
+        
+
+        circle_marker_db1daca64c6e4848058b2d8831b53086.bindPopup(popup_ab0324c93709f80f785bdb7bb00afb86)
+        ;
+
+        
+    
+    
+            var circle_marker_e68e6f81917e456128c351cf957b599b = L.circleMarker(
+                [2.949715924, 101.6654519],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_5cfbc9a2d5afee959f40745bc65af8b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_085bfb59f9e9b603abababa53d923f81 = $(`<div id="html_085bfb59f9e9b603abababa53d923f81" style="width: 100.0%; height: 100.0%;">Nama: PUTERI NAJWA NUR ATIQAH BT NORMAN | Lokaliti: C T-13-20 CAMBRIDGE TOWER CYBERJAYA 63000 sepang, selangor | STATUS: PCD</div>`)[0];
+                popup_5cfbc9a2d5afee959f40745bc65af8b0.setContent(html_085bfb59f9e9b603abababa53d923f81);
+            
+        
+
+        circle_marker_e68e6f81917e456128c351cf957b599b.bindPopup(popup_5cfbc9a2d5afee959f40745bc65af8b0)
+        ;
+
+        
+    
+    
+            var circle_marker_654f89f0c59f15d94760e36992141c51 = L.circleMarker(
+                [3.187571472, 101.7316778],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_2dac3ce11a4302ffdb24b6c4c5b8cde3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca020f284c8ee2742b7e205efef189f9 = $(`<div id="html_ca020f284c8ee2742b7e205efef189f9" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD FAIZ SHAH BIN KAMARUL HISHAM  | Lokaliti: BLOK C-06-11, PPR DESA REJANG, PERSIARAN REJANG SETAPAK JAYA | STATUS: PCD</div>`)[0];
+                popup_2dac3ce11a4302ffdb24b6c4c5b8cde3.setContent(html_ca020f284c8ee2742b7e205efef189f9);
+            
+        
+
+        circle_marker_654f89f0c59f15d94760e36992141c51.bindPopup(popup_2dac3ce11a4302ffdb24b6c4c5b8cde3)
+        ;
+
+        
+    
+    
+            var circle_marker_a511883b906074fe7785ddcb313d5f8b = L.circleMarker(
+                [3.184811267, 101.6962778],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_516c49704af4aca1a02997ac975c9427 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e52aa12af5e07cffde1dd38e9f3e418 = $(`<div id="html_4e52aa12af5e07cffde1dd38e9f3e418" style="width: 100.0%; height: 100.0%;">Nama: DINIE AIMAN BIN FOUZI | Lokaliti: PANGSAPURI MELUR JALAN 2/48A BANDAR BARU SENTUL | STATUS: PCD</div>`)[0];
+                popup_516c49704af4aca1a02997ac975c9427.setContent(html_4e52aa12af5e07cffde1dd38e9f3e418);
+            
+        
+
+        circle_marker_a511883b906074fe7785ddcb313d5f8b.bindPopup(popup_516c49704af4aca1a02997ac975c9427)
+        ;
+
+        
+    
+    
+            var circle_marker_27c87e80a9b484a0eccef046208c9abc = L.circleMarker(
+                [3.200760555, 101.7462751],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_9cb93ca544bf66122de51b81fbfa77c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba75294b14d9f09c7f2c77775c828cd6 = $(`<div id="html_ba75294b14d9f09c7f2c77775c828cd6" style="width: 100.0%; height: 100.0%;">Nama: FASALINA LAW | Lokaliti: 25 LORONG WANGSA SIAGA 6, WANGSA MELAWATI 4   53300 KL | STATUS: PCD</div>`)[0];
+                popup_9cb93ca544bf66122de51b81fbfa77c1.setContent(html_ba75294b14d9f09c7f2c77775c828cd6);
+            
+        
+
+        circle_marker_27c87e80a9b484a0eccef046208c9abc.bindPopup(popup_9cb93ca544bf66122de51b81fbfa77c1)
+        ;
+
+        
+    
+    
+            var circle_marker_f605f1b536db28e82dbf4d4a9140d599 = L.circleMarker(
+                [3.185700479, 101.5332039],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_34f6898d7ba30607c82f52aabab5fa00 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e73a5e56953444c5f7eac220f167cbcf = $(`<div id="html_e73a5e56953444c5f7eac220f167cbcf" style="width: 100.0%; height: 100.0%;">Nama: NAJMI HAQIEMI BIN AHMAD SALLEH | Lokaliti: BLOK 8-4-17 SUBANG SURIA APARTMENT 40150 PETALING SELANGOR | STATUS: PCD</div>`)[0];
+                popup_34f6898d7ba30607c82f52aabab5fa00.setContent(html_e73a5e56953444c5f7eac220f167cbcf);
+            
+        
+
+        circle_marker_f605f1b536db28e82dbf4d4a9140d599.bindPopup(popup_34f6898d7ba30607c82f52aabab5fa00)
+        ;
+
+        
+    
+    
+            var circle_marker_7a693bfc1fbcaa509a86d192ad499731 = L.circleMarker(
+                [3.16978003, 101.706191],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_59bcfb760836a08b59e84ab60b9476c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ae1d6b337a89177eb28b8370831a404 = $(`<div id="html_8ae1d6b337a89177eb28b8370831a404" style="width: 100.0%; height: 100.0%;">Nama: HARRAZ BIN AHMAD KHAIRUL HAKIM  | Lokaliti: C-03-03 BLOK C (ABADI) KUARTERS HOSPITAL KUALA LUMPUR 50300 KUALA LUMPUR WPKL | STATUS: PCD</div>`)[0];
+                popup_59bcfb760836a08b59e84ab60b9476c2.setContent(html_8ae1d6b337a89177eb28b8370831a404);
+            
+        
+
+        circle_marker_7a693bfc1fbcaa509a86d192ad499731.bindPopup(popup_59bcfb760836a08b59e84ab60b9476c2)
+        ;
+
+        
+    
+    
+            var circle_marker_4aa337709c68a6babc5beb23ecf43ec7 = L.circleMarker(
+                [3.164491246, 101.707992],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_27db9d83dc8f0cb2efd5e9e4b0818df8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0998042118366dc6ae56ae81a415f01 = $(`<div id="html_e0998042118366dc6ae56ae81a415f01" style="width: 100.0%; height: 100.0%;">Nama: NOOR AZLINA BINTI JAMARUDIN | Lokaliti: 58 WISMA WEYAH KG BARU | STATUS: PCD</div>`)[0];
+                popup_27db9d83dc8f0cb2efd5e9e4b0818df8.setContent(html_e0998042118366dc6ae56ae81a415f01);
+            
+        
+
+        circle_marker_4aa337709c68a6babc5beb23ecf43ec7.bindPopup(popup_27db9d83dc8f0cb2efd5e9e4b0818df8)
+        ;
+
+        
+    
+    
+            var circle_marker_57fff2e379896bd6368f5ac33d013b34 = L.circleMarker(
+                [3.206832501, 101.7161044],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_01b65de7eaabf6c6c2f07fb932957b94 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09078c41aa7adbc63db63c50ff2b2493 = $(`<div id="html_09078c41aa7adbc63db63c50ff2b2493" style="width: 100.0%; height: 100.0%;">Nama: NUR ANEESA AENI IMAN BIN NASRULAH  | Lokaliti: NO 62 JALAN 6/23B DANAU KOTA SETAPAK, 53300 KUALA LUMPUT | STATUS: PCD</div>`)[0];
+                popup_01b65de7eaabf6c6c2f07fb932957b94.setContent(html_09078c41aa7adbc63db63c50ff2b2493);
+            
+        
+
+        circle_marker_57fff2e379896bd6368f5ac33d013b34.bindPopup(popup_01b65de7eaabf6c6c2f07fb932957b94)
+        ;
+
+        
+    
+    
+            var circle_marker_291e85877bc1c96f9f3d6948f7e05737 = L.circleMarker(
+                [3.224527646, 101.7280309],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_fa52b98988250d06986988c0e5885a5b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_689e605e7213bed63dc4751b62fbe2ab = $(`<div id="html_689e605e7213bed63dc4751b62fbe2ab" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD HAFIZ BIN MAMAT  | Lokaliti: 603, APARTMENT KENARI, TAMAN MELATI 53100 SETAPAK KL | STATUS: PCD</div>`)[0];
+                popup_fa52b98988250d06986988c0e5885a5b.setContent(html_689e605e7213bed63dc4751b62fbe2ab);
+            
+        
+
+        circle_marker_291e85877bc1c96f9f3d6948f7e05737.bindPopup(popup_fa52b98988250d06986988c0e5885a5b)
+        ;
+
+        
+    
+    
+            var circle_marker_cdf242fc7a952d91987509f2f83db1ee = L.circleMarker(
+                [3.176646093, 101.6840807],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_e50fd40bb2ad45c5e24998e88e75598e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa472307195ad872d5ba9080fe377fc2 = $(`<div id="html_aa472307195ad872d5ba9080fe377fc2" style="width: 100.0%; height: 100.0%;">Nama: ELON PRANAJESH | Lokaliti: B41-07 THE BIRCH RESIDENCE OFF JLN IPOH JLN KASIPILLAY | STATUS: PCD</div>`)[0];
+                popup_e50fd40bb2ad45c5e24998e88e75598e.setContent(html_aa472307195ad872d5ba9080fe377fc2);
+            
+        
+
+        circle_marker_cdf242fc7a952d91987509f2f83db1ee.bindPopup(popup_e50fd40bb2ad45c5e24998e88e75598e)
+        ;
+
+        
+    
+    
+            var circle_marker_e6d8427652607c5115655bad0564262a = L.circleMarker(
+                [3.181224577, 101.7175457],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_7174a465f40950e64fc5b008882a564f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3c99e6cacff03ada1948c529e1435c45 = $(`<div id="html_3c99e6cacff03ada1948c529e1435c45" style="width: 100.0%; height: 100.0%;">Nama: ALEESYA BT ISMAIL | Lokaliti: JKR 4695 BLOK A-3-8 PULAPOL JLN SULTAN YAHYA PETRA, 54000 KL | STATUS: PCD</div>`)[0];
+                popup_7174a465f40950e64fc5b008882a564f.setContent(html_3c99e6cacff03ada1948c529e1435c45);
+            
+        
+
+        circle_marker_e6d8427652607c5115655bad0564262a.bindPopup(popup_7174a465f40950e64fc5b008882a564f)
+        ;
+
+        
+    
+    
+            var circle_marker_da9ad572f148e3e3aaf82991779cbecc = L.circleMarker(
+                [3.200415996, 101.7087583],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_972669d500df826c0ec8a9abfe4329f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59a2c5cd86faa6f8b72cfeaad7b67148 = $(`<div id="html_59a2c5cd86faa6f8b72cfeaad7b67148" style="width: 100.0%; height: 100.0%;">Nama: AFANDI BIN IDRIS  | Lokaliti: BLOK 6-7-11 TERATAI MEWAH APARTMENT JALAN LANGKAWI SETAPAK 53000 | STATUS: PCD</div>`)[0];
+                popup_972669d500df826c0ec8a9abfe4329f1.setContent(html_59a2c5cd86faa6f8b72cfeaad7b67148);
+            
+        
+
+        circle_marker_da9ad572f148e3e3aaf82991779cbecc.bindPopup(popup_972669d500df826c0ec8a9abfe4329f1)
+        ;
+
+        
+    
+    
+            var circle_marker_938a74d3343d9f7470ef01ca9257923d = L.circleMarker(
+                [3.257084895, 101.7006533],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_c9c03734fc279294171f9a0011802f48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec7cf951d9f2d88a6887363eb7d3435c = $(`<div id="html_ec7cf951d9f2d88a6887363eb7d3435c" style="width: 100.0%; height: 100.0%;">Nama: QISTINA DALILA EDRINA BT NIHAZH  | Lokaliti: NO 6 BP 1/1 TMN BUKIT PERMATA BT CAVES 68100 SELAYANG, SELANGOR | STATUS: PCD</div>`)[0];
+                popup_c9c03734fc279294171f9a0011802f48.setContent(html_ec7cf951d9f2d88a6887363eb7d3435c);
+            
+        
+
+        circle_marker_938a74d3343d9f7470ef01ca9257923d.bindPopup(popup_c9c03734fc279294171f9a0011802f48)
+        ;
+
+        
+    
+    
+            var circle_marker_e357730a0fa183512c144c7aaa118731 = L.circleMarker(
+                [3.216674974, 101.664341],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_8ee78aa41843546c39a5bb58994537a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69cfef07ce614b0542a6a97cef3d86d0 = $(`<div id="html_69cfef07ce614b0542a6a97cef3d86d0" style="width: 100.0%; height: 100.0%;">Nama: MOHAMAD AZRI BIN MAZLI | Lokaliti: E-1-3 PPR BERINGIN JLN OFF MIRI JINJANG UTARA KEPONG | STATUS: PCD</div>`)[0];
+                popup_8ee78aa41843546c39a5bb58994537a8.setContent(html_69cfef07ce614b0542a6a97cef3d86d0);
+            
+        
+
+        circle_marker_e357730a0fa183512c144c7aaa118731.bindPopup(popup_8ee78aa41843546c39a5bb58994537a8)
+        ;
+
+        
+    
+    
+            var circle_marker_b516ea1be0cde6b4c20c7fa7656b07ce = L.circleMarker(
+                [3.211941683, 101.7052467],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_d9c3a51de4a14e83b9acbc07838002f2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5388ba48c5111bec87e126c1df4cfa65 = $(`<div id="html_5388ba48c5111bec87e126c1df4cfa65" style="width: 100.0%; height: 100.0%;">Nama: MARIYAM BINTI MAT DAHARI | Lokaliti: NO 3A LORONG SG MULIA 2 BATU 4 3/4 GOMBAK KL | STATUS: PCD</div>`)[0];
+                popup_d9c3a51de4a14e83b9acbc07838002f2.setContent(html_5388ba48c5111bec87e126c1df4cfa65);
+            
+        
+
+        circle_marker_b516ea1be0cde6b4c20c7fa7656b07ce.bindPopup(popup_d9c3a51de4a14e83b9acbc07838002f2)
+        ;
+
+        
+    
+    
+            var circle_marker_1c13f2c13d74ac607f47e205cd46c455 = L.circleMarker(
+                [3.172827687, 101.7114022],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_9da6746041e3ab77f4f5b97479679e49 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81abae77efc0fca17b4688b121c7a34c = $(`<div id="html_81abae77efc0fca17b4688b121c7a34c" style="width: 100.0%; height: 100.0%;">Nama: DE ANGELCY BENDAH | Lokaliti: J-M-405,KOLEJ TUN SYED NASIR, UKMJALAN TEMERLOH, TITIWANGSA, 53200 KUALA LUMPUR | STATUS: PCD</div>`)[0];
+                popup_9da6746041e3ab77f4f5b97479679e49.setContent(html_81abae77efc0fca17b4688b121c7a34c);
+            
+        
+
+        circle_marker_1c13f2c13d74ac607f47e205cd46c455.bindPopup(popup_9da6746041e3ab77f4f5b97479679e49)
+        ;
+
+        
+    
+    
+            var circle_marker_46112a11df8c200dcf01be0f0ceadf99 = L.circleMarker(
+                [3.196882173, 101.7667416],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_0f8add42efbb2a45bebb0938c81e7268 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e4f07395eea20b6876c10dd439f8a45 = $(`<div id="html_8e4f07395eea20b6876c10dd439f8a45" style="width: 100.0%; height: 100.0%;">Nama: MOHD ZAIM BIN MOHD KHALID | Lokaliti: B-09-05 RESIDENSI BISTARIA UKAY BESTARI | STATUS: PCD</div>`)[0];
+                popup_0f8add42efbb2a45bebb0938c81e7268.setContent(html_8e4f07395eea20b6876c10dd439f8a45);
+            
+        
+
+        circle_marker_46112a11df8c200dcf01be0f0ceadf99.bindPopup(popup_0f8add42efbb2a45bebb0938c81e7268)
+        ;
+
+        
+    
+    
+            var circle_marker_9b977a2ab84d72ab713ee46f6c292d4f = L.circleMarker(
+                [3.175691229, 101.7175996],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_4c21f153ee2bf995a962ac35e8c7404e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e99e3f33eed7db6a6730528c9ee798bb = $(`<div id="html_e99e3f33eed7db6a6730528c9ee798bb" style="width: 100.0%; height: 100.0%;">Nama: SATHITANANTHAN | Lokaliti: JKR 4665 3-3 JLN SULTAN YAHYA PETRA FLAT INSPEKTOR POLIS PULAPOL  | STATUS: PCD</div>`)[0];
+                popup_4c21f153ee2bf995a962ac35e8c7404e.setContent(html_e99e3f33eed7db6a6730528c9ee798bb);
+            
+        
+
+        circle_marker_9b977a2ab84d72ab713ee46f6c292d4f.bindPopup(popup_4c21f153ee2bf995a962ac35e8c7404e)
+        ;
+
+        
+    
+    
+            var circle_marker_837c9240c61ee1f75a0e6b9f480ae369 = L.circleMarker(
+                [3.216150936, 101.7048999],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_35e4699a508b43b02305f0f150585abe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3aa70660f7d2ef186807f2fda3784249 = $(`<div id="html_3aa70660f7d2ef186807f2fda3784249" style="width: 100.0%; height: 100.0%;">Nama: NURUL JANNAH  | Lokaliti: NO 543 LORONG SG MULIA 5 KPG SG MULIA KL | STATUS: PCD</div>`)[0];
+                popup_35e4699a508b43b02305f0f150585abe.setContent(html_3aa70660f7d2ef186807f2fda3784249);
+            
+        
+
+        circle_marker_837c9240c61ee1f75a0e6b9f480ae369.bindPopup(popup_35e4699a508b43b02305f0f150585abe)
+        ;
+
+        
+    
+    
+            var circle_marker_adb512d3626f8e5b222e3e095c593d9b = L.circleMarker(
+                [3.224212637, 101.7299376],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_e360917a1c7e7f1da3ee621de1fff207 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_381081e42ec83d173365ebf95d25df94 = $(`<div id="html_381081e42ec83d173365ebf95d25df94" style="width: 100.0%; height: 100.0%;">Nama: NOR JUWAIRIAH BT IZA | Lokaliti: 25 JLN MELATI UTAMA 4 MELATI UTAMA TADIKA LITTLE CALIPHS TKT 1, 53100 KUALA LUMPUR WILAYAH PERSEKUTUAN KUALA LUMPUR | STATUS: PCD</div>`)[0];
+                popup_e360917a1c7e7f1da3ee621de1fff207.setContent(html_381081e42ec83d173365ebf95d25df94);
+            
+        
+
+        circle_marker_adb512d3626f8e5b222e3e095c593d9b.bindPopup(popup_e360917a1c7e7f1da3ee621de1fff207)
+        ;
+
+        
+    
+    
+            var circle_marker_9429bb3014a8148e545692ef76f22106 = L.circleMarker(
+                [3.209205164, 101.6986029],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_04fe62f8a316e8403d225fe1481e29b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7c6f9cfb8dd53bb242103c1165a98378 = $(`<div id="html_7c6f9cfb8dd53bb242103c1165a98378" style="width: 100.0%; height: 100.0%;">Nama: NURMADEEYA AMANI BT SALAHUDDIN YUSOP | Lokaliti: NO 32 LOT 2125, KAMPUNG PADANG BALANG, SENTUL | STATUS: PCD</div>`)[0];
+                popup_04fe62f8a316e8403d225fe1481e29b6.setContent(html_7c6f9cfb8dd53bb242103c1165a98378);
+            
+        
+
+        circle_marker_9429bb3014a8148e545692ef76f22106.bindPopup(popup_04fe62f8a316e8403d225fe1481e29b6)
+        ;
+
+        
+    
+    
+            var circle_marker_ecf9b10c2226677ac04ddc1c0e8746ff = L.circleMarker(
+                [3.217246933, 101.7223857],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_0b2fec431108b25e6859bad6c2dad0af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19412084942e6239606dc3f8349c7885 = $(`<div id="html_19412084942e6239606dc3f8349c7885" style="width: 100.0%; height: 100.0%;">Nama: SITI HAZIQAH WAZINI BINTI MAT KHAMIS | Lokaliti: BLOK D-2-6 JALAN 2/6 TAMAN SETAPAK INDAH 53100 KUALA LUMPUR | STATUS: PCD</div>`)[0];
+                popup_0b2fec431108b25e6859bad6c2dad0af.setContent(html_19412084942e6239606dc3f8349c7885);
+            
+        
+
+        circle_marker_ecf9b10c2226677ac04ddc1c0e8746ff.bindPopup(popup_0b2fec431108b25e6859bad6c2dad0af)
+        ;
+
+        
+    
+    
+            var circle_marker_ab08deaecf23b4b22306b0e938e85fa0 = L.circleMarker(
+                [3.180424951, 101.7503012],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_b942625eef42d2bfc75d4c7197adff89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_07569d6139ddc29f9f4d06529da58bb9 = $(`<div id="html_07569d6139ddc29f9f4d06529da58bb9" style="width: 100.0%; height: 100.0%;">Nama: NUHA SOFIA BT ISHAK | Lokaliti: NO 10-3-2 KELUMPUK PENGUIN B JLN 25/56 AU KERAMAT 54000 | STATUS: PCD</div>`)[0];
+                popup_b942625eef42d2bfc75d4c7197adff89.setContent(html_07569d6139ddc29f9f4d06529da58bb9);
+            
+        
+
+        circle_marker_ab08deaecf23b4b22306b0e938e85fa0.bindPopup(popup_b942625eef42d2bfc75d4c7197adff89)
+        ;
+
+        
+    
+    
+            var circle_marker_67fb980012a5d597831af43c380b59da = L.circleMarker(
+                [3.081571129, 101.7136036],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_83efc3cf3708cf0c2b8275162792541f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9ff3a2a5c00d3faa3b57481d5e6b5778 = $(`<div id="html_9ff3a2a5c00d3faa3b57481d5e6b5778" style="width: 100.0%; height: 100.0%;">Nama: NUR SHAFIYAH AZZALEA BT MOHD ASRUL | Lokaliti: B11-04 PPR DESA PETALING JALAN 3A/125C TAMAN DESA PETALING | STATUS: PCD</div>`)[0];
+                popup_83efc3cf3708cf0c2b8275162792541f.setContent(html_9ff3a2a5c00d3faa3b57481d5e6b5778);
+            
+        
+
+        circle_marker_67fb980012a5d597831af43c380b59da.bindPopup(popup_83efc3cf3708cf0c2b8275162792541f)
+        ;
+
+        
+    
+    
+            var circle_marker_3fa1c7ca8b98e2c3e427ad2953a40ff1 = L.circleMarker(
+                [3.226731852, 101.7472871],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_6899f550e9d6f4292f997c73d4cac2a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_707965c5b2889008e0ff4eb37d2b63a7 = $(`<div id="html_707965c5b2889008e0ff4eb37d2b63a7" style="width: 100.0%; height: 100.0%;">Nama: ABDUL MUTALIB B YUSOF  | Lokaliti: 312 JALAN F1, TAMAN MELAWATI 53100 KL | STATUS: PCD</div>`)[0];
+                popup_6899f550e9d6f4292f997c73d4cac2a4.setContent(html_707965c5b2889008e0ff4eb37d2b63a7);
+            
+        
+
+        circle_marker_3fa1c7ca8b98e2c3e427ad2953a40ff1.bindPopup(popup_6899f550e9d6f4292f997c73d4cac2a4)
+        ;
+
+        
+    
+    
+            var circle_marker_5a23f3632c336c72e109eb690c710ace = L.circleMarker(
+                [3.187935288, 101.6981232],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_56dcaa0b74852a2a9d854f94f4a339f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_758d0e071e352b847a0caf53c482b5f0 = $(`<div id="html_758d0e071e352b847a0caf53c482b5f0" style="width: 100.0%; height: 100.0%;">Nama: ALIF DHIYAUDDIN BIN MOHD ALIA | Lokaliti: 85-01-24 pangsapuri bandar baru sentul  fasa 8/6 51000 KL | STATUS: PCD</div>`)[0];
+                popup_56dcaa0b74852a2a9d854f94f4a339f1.setContent(html_758d0e071e352b847a0caf53c482b5f0);
+            
+        
+
+        circle_marker_5a23f3632c336c72e109eb690c710ace.bindPopup(popup_56dcaa0b74852a2a9d854f94f4a339f1)
+        ;
+
+        
+    
+    
+            var circle_marker_22eab09b22f639e2c82290088c6cc865 = L.circleMarker(
+                [3.165608796, 101.7048053],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_81fea456b3e05775eac49cd1dddfeee0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50d291ad266a61a8dfa5bc2461a7b1f9 = $(`<div id="html_50d291ad266a61a8dfa5bc2461a7b1f9" style="width: 100.0%; height: 100.0%;">Nama: NASIRIN BIN ZULKEFLI | Lokaliti: NO 9 JALAN RAJA UDA KG BARU | STATUS: PCD</div>`)[0];
+                popup_81fea456b3e05775eac49cd1dddfeee0.setContent(html_50d291ad266a61a8dfa5bc2461a7b1f9);
+            
+        
+
+        circle_marker_22eab09b22f639e2c82290088c6cc865.bindPopup(popup_81fea456b3e05775eac49cd1dddfeee0)
+        ;
+
+        
+    
+    
+            var circle_marker_2174b14c47169a50b030085e8ea39705 = L.circleMarker(
+                [3.193048772, 101.6917689],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_296ecc7d914f5f4585f98ac63c97f541 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2a8ebef6fa1fdb1b3e2a99c676e8e88d = $(`<div id="html_2a8ebef6fa1fdb1b3e2a99c676e8e88d" style="width: 100.0%; height: 100.0%;">Nama: MOHAMAD NORAMINIZWAN BIN ABDUL MANAN | Lokaliti: NO 27-3 JALAN 1/48B TAMAN SENTUL JAYA | STATUS: PCD</div>`)[0];
+                popup_296ecc7d914f5f4585f98ac63c97f541.setContent(html_2a8ebef6fa1fdb1b3e2a99c676e8e88d);
+            
+        
+
+        circle_marker_2174b14c47169a50b030085e8ea39705.bindPopup(popup_296ecc7d914f5f4585f98ac63c97f541)
+        ;
+
+        
+    
+    
+            var circle_marker_8806221fa5ee26057d914fd7c8156779 = L.circleMarker(
+                [3.213040896, 101.7193847],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_80c711dd383f6f04a75fb7d8a021a92e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba1ca04b4087d6d6591e078441202897 = $(`<div id="html_ba1ca04b4087d6d6591e078441202897" style="width: 100.0%; height: 100.0%;">Nama: WAN ELYAS BIN WAN MOHD AZIZI | Lokaliti: NO 51 JLN 2/6 TAMAN SETAPAK INDAH KL | STATUS: PCD</div>`)[0];
+                popup_80c711dd383f6f04a75fb7d8a021a92e.setContent(html_ba1ca04b4087d6d6591e078441202897);
+            
+        
+
+        circle_marker_8806221fa5ee26057d914fd7c8156779.bindPopup(popup_80c711dd383f6f04a75fb7d8a021a92e)
+        ;
+
+        
+    
+    
+            var circle_marker_ec2f42917309f2ae784bbf99dab37700 = L.circleMarker(
+                [3.218845041, 101.7134147],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_09457fae6f6262fc071da98db147878d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5851132fd08258a5c7206d2aa7a07d83 = $(`<div id="html_5851132fd08258a5c7206d2aa7a07d83" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD AQIL ASYRAF  | Lokaliti: G-1235 BLOK A TINGKAT 2, BEREK POLIS, BALAI POLIS GOMBAK, 53100 KL | STATUS: PCD</div>`)[0];
+                popup_09457fae6f6262fc071da98db147878d.setContent(html_5851132fd08258a5c7206d2aa7a07d83);
+            
+        
+
+        circle_marker_ec2f42917309f2ae784bbf99dab37700.bindPopup(popup_09457fae6f6262fc071da98db147878d)
+        ;
+
+        
+    
+    
+            var circle_marker_2bdc3589a43a44236ad58ac655ab2a39 = L.circleMarker(
+                [3.200514409, 101.7054632],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_ba7904b460a7e5532a917d1d922c464b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb9c7ee28f2e30166b755f264e00e7d0 = $(`<div id="html_cb9c7ee28f2e30166b755f264e00e7d0" style="width: 100.0%; height: 100.0%;">Nama: AISYAH NUR SSAFIAH  | Lokaliti: NO 211/12 KG KUANTAN ZON D GOMBAK 53300 KL | STATUS: PCD</div>`)[0];
+                popup_ba7904b460a7e5532a917d1d922c464b.setContent(html_cb9c7ee28f2e30166b755f264e00e7d0);
+            
+        
+
+        circle_marker_2bdc3589a43a44236ad58ac655ab2a39.bindPopup(popup_ba7904b460a7e5532a917d1d922c464b)
+        ;
+
+        
+    
+    
+            var circle_marker_7259b58f2d6c9468dc7e3f45a0fde48a = L.circleMarker(
+                [3.117075125, 101.7420041],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_402976be78f4aa49a11f940d98e42502 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95b36bc94625c56669f8ea4686422adc = $(`<div id="html_95b36bc94625c56669f8ea4686422adc" style="width: 100.0%; height: 100.0%;">Nama: SURIA BT ISMAIL | Lokaliti: 22-A-1B JALAN PERDANA AMPANG PERDANA, AMPANG 55300 HULU LANGAT SELANGOR | STATUS: PCD</div>`)[0];
+                popup_402976be78f4aa49a11f940d98e42502.setContent(html_95b36bc94625c56669f8ea4686422adc);
+            
+        
+
+        circle_marker_7259b58f2d6c9468dc7e3f45a0fde48a.bindPopup(popup_402976be78f4aa49a11f940d98e42502)
+        ;
+
+        
+    
+    
+            var circle_marker_84c87c6ad8538c7a65453c09310fe441 = L.circleMarker(
+                [3.169163192, 101.6939943],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_90943a687cbcc0964f7ab2a20864af51 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_36d771483c49420dadd0879392c1dff2 = $(`<div id="html_36d771483c49420dadd0879392c1dff2" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD ARDI IMAN | Lokaliti: EMPTA 19-2 JALAN 1/64A KOMPLEKS UDARA OFF JLN IPOH JLN SULTAN AZLAN SHAH CHOW KIT | STATUS: PCD</div>`)[0];
+                popup_90943a687cbcc0964f7ab2a20864af51.setContent(html_36d771483c49420dadd0879392c1dff2);
+            
+        
+
+        circle_marker_84c87c6ad8538c7a65453c09310fe441.bindPopup(popup_90943a687cbcc0964f7ab2a20864af51)
+        ;
+
+        
+    
+    
+            var circle_marker_63b6f9625f9920e2694e8af74a86cda4 = L.circleMarker(
+                [3.197680878, 101.7114473],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_f8d3046553090b7806f5575021cdecd0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63df8d702c31c7357d461bd221e1affc = $(`<div id="html_63df8d702c31c7357d461bd221e1affc" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD FARIZAN AIZAH | Lokaliti: B 10-29 SETAPAK KONDOMINIUM, JALAN TAMAN IBU KOTA, SETAPAK, 53300 KL | STATUS: PCD</div>`)[0];
+                popup_f8d3046553090b7806f5575021cdecd0.setContent(html_63df8d702c31c7357d461bd221e1affc);
+            
+        
+
+        circle_marker_63b6f9625f9920e2694e8af74a86cda4.bindPopup(popup_f8d3046553090b7806f5575021cdecd0)
+        ;
+
+        
+    
+    
+            var circle_marker_073d7349f9a36732fdfcc60235a6608f = L.circleMarker(
+                [3.160748737, 101.7456045],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_4064fc995b3ffe2e6c7c1b80abdf5b72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5823a60dd7f76cf4ce29b9d01d8b8423 = $(`<div id="html_5823a60dd7f76cf4ce29b9d01d8b8423" style="width: 100.0%; height: 100.0%;">Nama: ROHANI BT MUDA | Lokaliti: D-2-1 PERUMAHAM ATM DESA PASIFIK JLN AMPANG KIRI KL | STATUS: PCD</div>`)[0];
+                popup_4064fc995b3ffe2e6c7c1b80abdf5b72.setContent(html_5823a60dd7f76cf4ce29b9d01d8b8423);
+            
+        
+
+        circle_marker_073d7349f9a36732fdfcc60235a6608f.bindPopup(popup_4064fc995b3ffe2e6c7c1b80abdf5b72)
+        ;
+
+        
+    
+    
+            var circle_marker_81c265afecb16e6004e4b784453704e0 = L.circleMarker(
+                [3.141446151, 101.7380543],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_df649519d1094dba237691b5338a1b8b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1907adc9bdd7184f3412e41edb717d9c = $(`<div id="html_1907adc9bdd7184f3412e41edb717d9c" style="width: 100.0%; height: 100.0%;">Nama: AHMAD FAIZUL | Lokaliti: D35-07 RESIDENSI PANDAMAS 2 KG PANDAN KL | STATUS: PCD</div>`)[0];
+                popup_df649519d1094dba237691b5338a1b8b.setContent(html_1907adc9bdd7184f3412e41edb717d9c);
+            
+        
+
+        circle_marker_81c265afecb16e6004e4b784453704e0.bindPopup(popup_df649519d1094dba237691b5338a1b8b)
+        ;
+
+        
+    
+    
+            var circle_marker_e0ea0cc057be26d4503da43837018c4b = L.circleMarker(
+                [3.168838582, 101.7235552],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_6025a24d93098ce33abb827181dbd016 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_01b48aebbc94f6f7c5702e3ee59c5cb7 = $(`<div id="html_01b48aebbc94f6f7c5702e3ee59c5cb7" style="width: 100.0%; height: 100.0%;">Nama: ADAM DANISH | Lokaliti: 49-03-02 PANGSAMURNI TITIWANGSA KERAMAT JAYA PASARANA GURNEY 54000 KL | STATUS: PCD</div>`)[0];
+                popup_6025a24d93098ce33abb827181dbd016.setContent(html_01b48aebbc94f6f7c5702e3ee59c5cb7);
+            
+        
+
+        circle_marker_e0ea0cc057be26d4503da43837018c4b.bindPopup(popup_6025a24d93098ce33abb827181dbd016)
+        ;
+
+        
+    
+    
+            var circle_marker_624a24b402dd2ad48ca13c54bdf24b17 = L.circleMarker(
+                [3.226617834, 101.7116704],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_a3b7d6aa8bc03546e49291a24528090f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c50c51ab2270b7a0e4d91d78cb5525b8 = $(`<div id="html_c50c51ab2270b7a0e4d91d78cb5525b8" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD KAIDEN AFTAR | Lokaliti: LOT 448 NO 34F UNIT 07 JLN KERDAS 5 KG KERDAS 53100 KL | STATUS: PCD</div>`)[0];
+                popup_a3b7d6aa8bc03546e49291a24528090f.setContent(html_c50c51ab2270b7a0e4d91d78cb5525b8);
+            
+        
+
+        circle_marker_624a24b402dd2ad48ca13c54bdf24b17.bindPopup(popup_a3b7d6aa8bc03546e49291a24528090f)
+        ;
+
+        
+    
+    
+            var circle_marker_a221b885514b65524fdba741c21510ed = L.circleMarker(
+                [3.233566679, 101.6991425],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_cc646034d74781886a92a144a87b0e6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_379250bb3a0fabbc4d1d752a86ffbd5e = $(`<div id="html_379250bb3a0fabbc4d1d752a86ffbd5e" style="width: 100.0%; height: 100.0%;">Nama: NURUL AZLIN AFIQAH BINTI ABDULLAH | Lokaliti: A06-1-18 JALAN SAMUDRA TIMUR 7 TAMAN SAMUDRA, 68100 GOMBAK SELANGOR | STATUS: PCD</div>`)[0];
+                popup_cc646034d74781886a92a144a87b0e6b.setContent(html_379250bb3a0fabbc4d1d752a86ffbd5e);
+            
+        
+
+        circle_marker_a221b885514b65524fdba741c21510ed.bindPopup(popup_cc646034d74781886a92a144a87b0e6b)
+        ;
+
+        
+    
+    
+            var circle_marker_9e68583dbcfa7e92a08e80c7076bf710 = L.circleMarker(
+                [3.196022171, 101.7174042],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_af8fabc917be5bf30ec67f1b46cb8dc8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11e19239bd1b139fd71ebc592bf241fe = $(`<div id="html_11e19239bd1b139fd71ebc592bf241fe" style="width: 100.0%; height: 100.0%;">Nama: CUT NUR AL FALAH | Lokaliti: NO 3D JLN PERUSAHAAN 2 JALAN GENTING KELANG SETAPAK KL | STATUS: PCD</div>`)[0];
+                popup_af8fabc917be5bf30ec67f1b46cb8dc8.setContent(html_11e19239bd1b139fd71ebc592bf241fe);
+            
+        
+
+        circle_marker_9e68583dbcfa7e92a08e80c7076bf710.bindPopup(popup_af8fabc917be5bf30ec67f1b46cb8dc8)
+        ;
+
+        
+    
+    
+            var circle_marker_304bfbe6c69a847bf652b015b8ca72ff = L.circleMarker(
+                [3.227102619, 101.7244321],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_e35f6bd4cb6af306249a6919d752ad7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dddab1390e3e75198a16b9a5ccf84bdb = $(`<div id="html_dddab1390e3e75198a16b9a5ccf84bdb" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD FAIDHI | Lokaliti: BLOK A12-4-4 RUMAH PANGSA TAMAN MELATI SETAPAK KL | STATUS: PCD</div>`)[0];
+                popup_e35f6bd4cb6af306249a6919d752ad7f.setContent(html_dddab1390e3e75198a16b9a5ccf84bdb);
+            
+        
+
+        circle_marker_304bfbe6c69a847bf652b015b8ca72ff.bindPopup(popup_e35f6bd4cb6af306249a6919d752ad7f)
+        ;
+
+        
+    
+    
+            var circle_marker_2ff04302ecb6f9fb8ea536c982cd939a = L.circleMarker(
+                [3.166043939, 101.6990801],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_4cc4b3dbafb9e51377c7aeae07f002d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_be9644f3ba362193ad9a155b6afb6bf3 = $(`<div id="html_be9644f3ba362193ad9a155b6afb6bf3" style="width: 100.0%; height: 100.0%;">Nama: AHMAD FAKHRUR AIZAT BIN MD BALING  | Lokaliti: BALAI BOMBA TITIWANGSA | STATUS: PCD</div>`)[0];
+                popup_4cc4b3dbafb9e51377c7aeae07f002d3.setContent(html_be9644f3ba362193ad9a155b6afb6bf3);
+            
+        
+
+        circle_marker_2ff04302ecb6f9fb8ea536c982cd939a.bindPopup(popup_4cc4b3dbafb9e51377c7aeae07f002d3)
+        ;
+
+        
+    
+    
+            var circle_marker_d9729e37266fcb5d2d0f30e53be9ee67 = L.circleMarker(
+                [3.190018644, 101.7240012],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_4eb69562d8f94ddb1ed6a7396fd243ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60fcc23058a7b59265c6db592fc44caf = $(`<div id="html_60fcc23058a7b59265c6db592fc44caf" style="width: 100.0%; height: 100.0%;">Nama: NAURA UMAIRAH | Lokaliti: F-04-17 PPR SERI SEMARAK JALAN AIR KEROH AIR PANAS | STATUS: PCD</div>`)[0];
+                popup_4eb69562d8f94ddb1ed6a7396fd243ed.setContent(html_60fcc23058a7b59265c6db592fc44caf);
+            
+        
+
+        circle_marker_d9729e37266fcb5d2d0f30e53be9ee67.bindPopup(popup_4eb69562d8f94ddb1ed6a7396fd243ed)
+        ;
+
+        
+    
+    
+            var circle_marker_a6c0097982ce01eb99c547fa53192d17 = L.circleMarker(
+                [3.098406285, 101.6780218],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_111a4843577c880976344e055a983009 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d96ae9d111034aff30adda4619ca5e51 = $(`<div id="html_d96ae9d111034aff30adda4619ca5e51" style="width: 100.0%; height: 100.0%;">Nama: MOHD WAIZ BIN MOHD | Lokaliti: A-2-11 DANAU 10AMAN JLN 2/109E TMN DANAU DESA KL | STATUS: PCD</div>`)[0];
+                popup_111a4843577c880976344e055a983009.setContent(html_d96ae9d111034aff30adda4619ca5e51);
+            
+        
+
+        circle_marker_a6c0097982ce01eb99c547fa53192d17.bindPopup(popup_111a4843577c880976344e055a983009)
+        ;
+
+        
+    
+    
+            var circle_marker_854be7972b6437289c5c007aa08718f2 = L.circleMarker(
+                [3.209405173, 101.698628],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_f2ea22f9ed546375697f55600df806bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_017f85bfaa89a554c4d617631070d0b1 = $(`<div id="html_017f85bfaa89a554c4d617631070d0b1" style="width: 100.0%; height: 100.0%;">Nama: MOHD ARIF NAUFAL  | Lokaliti: NO. 547- F1 KAMPUNG PADANG BALANG SENTUL, 51100 KUALA LUMPUR | STATUS: PCD</div>`)[0];
+                popup_f2ea22f9ed546375697f55600df806bf.setContent(html_017f85bfaa89a554c4d617631070d0b1);
+            
+        
+
+        circle_marker_854be7972b6437289c5c007aa08718f2.bindPopup(popup_f2ea22f9ed546375697f55600df806bf)
+        ;
+
+        
+    
+    
+            var circle_marker_6cc18a339b7a2ceee53d71d6507877a4 = L.circleMarker(
+                [3.180947159, 101.7658646],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_3d26eb829a871e911bc8e7c2973b3f78 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_02d9a0b78037e296d96229c3e517ee1e = $(`<div id="html_02d9a0b78037e296d96229c3e517ee1e" style="width: 100.0%; height: 100.0%;">Nama: HASMI AMIR BIN ISKANDAR MIRZA | Lokaliti: A-21-07 PUNCAK ANTHENAEUM CONDO LORONG 5A HULU KELANG AMPANG 68000 KL | STATUS: PCD</div>`)[0];
+                popup_3d26eb829a871e911bc8e7c2973b3f78.setContent(html_02d9a0b78037e296d96229c3e517ee1e);
+            
+        
+
+        circle_marker_6cc18a339b7a2ceee53d71d6507877a4.bindPopup(popup_3d26eb829a871e911bc8e7c2973b3f78)
+        ;
+
+        
+    
+    
+            var circle_marker_822a2998efad0d0d504b3044fcadb082 = L.circleMarker(
+                [3.176577801, 101.7194394],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_f2378d39e38c5a43b261afaf5644cc2c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_86754694632e42313241c5c157c9e1d7 = $(`<div id="html_86754694632e42313241c5c157c9e1d7" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD AISY HAIDER BIN MUHAMMAD HAIKAL  | Lokaliti: D4698 ,6-6 KUARTERS POLIS PULAPOL JLN SEMARAK | STATUS: PCD</div>`)[0];
+                popup_f2378d39e38c5a43b261afaf5644cc2c.setContent(html_86754694632e42313241c5c157c9e1d7);
+            
+        
+
+        circle_marker_822a2998efad0d0d504b3044fcadb082.bindPopup(popup_f2378d39e38c5a43b261afaf5644cc2c)
+        ;
+
+        
+    
+    
+            var circle_marker_7a9f601b7c3d496b3a5b2acd598af8c5 = L.circleMarker(
+                [3.184337704, 101.7535869],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_3dd5180c297e75611261e16581224cce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3bb693f6d18ae64d6e3ca86dea92d983 = $(`<div id="html_3bb693f6d18ae64d6e3ca86dea92d983" style="width: 100.0%; height: 100.0%;">Nama: SITI QADISAH NURJANNAH BT MOHD FARID | Lokaliti: 8-0-3 KELUMPUK MELATI JALAN 16/56 AU3 KERAMAT | STATUS: PCD</div>`)[0];
+                popup_3dd5180c297e75611261e16581224cce.setContent(html_3bb693f6d18ae64d6e3ca86dea92d983);
+            
+        
+
+        circle_marker_7a9f601b7c3d496b3a5b2acd598af8c5.bindPopup(popup_3dd5180c297e75611261e16581224cce)
+        ;
+
+        
+    
+    
+            var circle_marker_ef0c2a31a7570336473bd1cf68d1ce61 = L.circleMarker(
+                [3.195286092, 101.7199129],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_3da9db29c5f6b64c944d02a1fc4d8637 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eacdde1ec02c28617d37e3ff954bdd9a = $(`<div id="html_eacdde1ec02c28617d37e3ff954bdd9a" style="width: 100.0%; height: 100.0%;">Nama: THISHAN | Lokaliti: BLOK B-10-05 PPR KG BARU AIR PANAS JALAN USAHAWAN | STATUS: PCD</div>`)[0];
+                popup_3da9db29c5f6b64c944d02a1fc4d8637.setContent(html_eacdde1ec02c28617d37e3ff954bdd9a);
+            
+        
+
+        circle_marker_ef0c2a31a7570336473bd1cf68d1ce61.bindPopup(popup_3da9db29c5f6b64c944d02a1fc4d8637)
+        ;
+
+        
+    
+    
+            var circle_marker_5b84eb3eed5605103127dfa9a1cbfa3e = L.circleMarker(
+                [3.189972672, 101.6914602],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_4a0adb2e11e537dc75bd9644b5f9aa62 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0deb570105f86ba50a9844d7e5e0d835 = $(`<div id="html_0deb570105f86ba50a9844d7e5e0d835" style="width: 100.0%; height: 100.0%;">Nama: DHIYA NISRIN NADIYA | Lokaliti: NO 158-13-05 PANGSAPURI SENTUL UTARA JALAN SENTUL 51000 K.L | STATUS: PCD</div>`)[0];
+                popup_4a0adb2e11e537dc75bd9644b5f9aa62.setContent(html_0deb570105f86ba50a9844d7e5e0d835);
+            
+        
+
+        circle_marker_5b84eb3eed5605103127dfa9a1cbfa3e.bindPopup(popup_4a0adb2e11e537dc75bd9644b5f9aa62)
+        ;
+
+        
+    
+    
+            var circle_marker_407b883fbe18269387f21bbc17289c57 = L.circleMarker(
+                [3.16686909, 101.6271986],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_28f3921542f4bfba87eb42a4c7647383 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_953247a72092a2abe2a1afd915564e96 = $(`<div id="html_953247a72092a2abe2a1afd915564e96" style="width: 100.0%; height: 100.0%;">Nama: DEWANI BINTI ZULKIFLI  | Lokaliti: 1-11-32 JALAN PALIM BAYAN INDAH KG SG PENCHALA, 60000 KL | STATUS: PCD</div>`)[0];
+                popup_28f3921542f4bfba87eb42a4c7647383.setContent(html_953247a72092a2abe2a1afd915564e96);
+            
+        
+
+        circle_marker_407b883fbe18269387f21bbc17289c57.bindPopup(popup_28f3921542f4bfba87eb42a4c7647383)
+        ;
+
+        
+    
+    
+            var circle_marker_491cc0c54284ae01117b09e1178a6715 = L.circleMarker(
+                [3.20011629, 101.7120973],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_41c2fa7bcba9df2d5355813915ad1353 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dba351acfb7eeac5b2b2a5af03cb67e9 = $(`<div id="html_dba351acfb7eeac5b2b2a5af03cb67e9" style="width: 100.0%; height: 100.0%;">Nama: JENAP BINTI SENIN  | Lokaliti: BLOK E-2-14 , FLAT DANAU KOTA,JALAN 2/23D TAMAN DANAU KOTA SETAPAK | STATUS: PCD</div>`)[0];
+                popup_41c2fa7bcba9df2d5355813915ad1353.setContent(html_dba351acfb7eeac5b2b2a5af03cb67e9);
+            
+        
+
+        circle_marker_491cc0c54284ae01117b09e1178a6715.bindPopup(popup_41c2fa7bcba9df2d5355813915ad1353)
+        ;
+
+        
+    
+    
+            var circle_marker_1cea5923299e74c020a58748ac2605db = L.circleMarker(
+                [3.127815196, 101.7098606],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_d1d2e4fa0c69b2d1ce2a32f126b78eeb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47d5a4654013b004fc8920e366e29b63 = $(`<div id="html_47d5a4654013b004fc8920e366e29b63" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD AKMAL BIN LOKMAN | Lokaliti: BLOK 12-2-11 PPR SRI ALAM FASA 2 JALAN LAPANGAN TERBANG LAMA 57100 KL | STATUS: PCD</div>`)[0];
+                popup_d1d2e4fa0c69b2d1ce2a32f126b78eeb.setContent(html_47d5a4654013b004fc8920e366e29b63);
+            
+        
+
+        circle_marker_1cea5923299e74c020a58748ac2605db.bindPopup(popup_d1d2e4fa0c69b2d1ce2a32f126b78eeb)
+        ;
+
+        
+    
+    
+            var circle_marker_3aa0aa73a71ebefba090b3a0462b6a2d = L.circleMarker(
+                [3.142006887, 101.7484041],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_23b1444e689643e58abf4bd639e95b02 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_347d491482baa6d003bb576970f9ade5 = $(`<div id="html_347d491482baa6d003bb576970f9ade5" style="width: 100.0%; height: 100.0%;">Nama: SITI NUR SHAKIRAH  | Lokaliti: A07-02 PANDAN UTAMA APRT KG PANDAN 55100 KL | STATUS: PCD</div>`)[0];
+                popup_23b1444e689643e58abf4bd639e95b02.setContent(html_347d491482baa6d003bb576970f9ade5);
+            
+        
+
+        circle_marker_3aa0aa73a71ebefba090b3a0462b6a2d.bindPopup(popup_23b1444e689643e58abf4bd639e95b02)
+        ;
+
+        
+    
+    
+            var circle_marker_34effa4b5607e16b9a48cfaea935a5bc = L.circleMarker(
+                [3.186547797, 101.7316617],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a);
+        
+    
+        var popup_771d65fde536818916db3ed88acf66eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_54b46a6cbf7d2c3a50a60a4930e83b60 = $(`<div id="html_54b46a6cbf7d2c3a50a60a4930e83b60" style="width: 100.0%; height: 100.0%;">Nama: NUR RANIYA YASMIN BT FERDINAND | Lokaliti: BLOK J-17-04 PPR DESA REJANG | STATUS: PCD</div>`)[0];
+                popup_771d65fde536818916db3ed88acf66eb.setContent(html_54b46a6cbf7d2c3a50a60a4930e83b60);
+            
+        
+
+        circle_marker_34effa4b5607e16b9a48cfaea935a5bc.bindPopup(popup_771d65fde536818916db3ed88acf66eb)
+        ;
+
+        
+    
+    
+            marker_cluster_d3299585ea5b1a81027a7de4d0b6c29a.addTo(feature_group_8676c1d3c853cb5ad9fdf4315a220600);
+        
+    
+            feature_group_8676c1d3c853cb5ad9fdf4315a220600.addTo(map_608a24bdf525e350ceec1b95cbb8a6e6);
+        
+    
+            var feature_group_ccadb2e50dda07c16749d61f82945411 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8e546290d517d0cbef40ff6583c495b8 = L.circleMarker(
+                [3.205314, 101.690275],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_dd870f49355402a048d2cc3600ededbe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49540d0f948b6a89d2b212a5a32ac438 = $(`<div id="html_49540d0f948b6a89d2b212a5a32ac438" style="width: 100.0%; height: 100.0%;">Nama: Amir Asyraf bin Muhammad Shahibun Firdaus | Lokaliti: Vista Harmoni Blok A | STATUS: ACD</div>`)[0];
+                popup_dd870f49355402a048d2cc3600ededbe.setContent(html_49540d0f948b6a89d2b212a5a32ac438);
+            
+        
+
+        circle_marker_8e546290d517d0cbef40ff6583c495b8.bindPopup(popup_dd870f49355402a048d2cc3600ededbe)
+        ;
+
+        
+    
+    
+            var circle_marker_e79b200e2ec1a1dabdd8664605ae2570 = L.circleMarker(
+                [3.205229, 101.690453],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_075faa239503925512acd9fdbc1577d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ef7c03bf8bc4942a8008b6eab8822a0 = $(`<div id="html_2ef7c03bf8bc4942a8008b6eab8822a0" style="width: 100.0%; height: 100.0%;">Nama: Nurul Mardhiah binti Kamarul Afendey | Lokaliti: Vista Harmoni Blok B | STATUS: ACD</div>`)[0];
+                popup_075faa239503925512acd9fdbc1577d8.setContent(html_2ef7c03bf8bc4942a8008b6eab8822a0);
+            
+        
+
+        circle_marker_e79b200e2ec1a1dabdd8664605ae2570.bindPopup(popup_075faa239503925512acd9fdbc1577d8)
+        ;
+
+        
+    
+    
+            var circle_marker_a9871bb71f4dc1d02876c694ff59bad0 = L.circleMarker(
+                [3.205367, 101.690423],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_9d3affd49e85de064653963a43039748 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ea3f2212507801e3bde14514a865924 = $(`<div id="html_4ea3f2212507801e3bde14514a865924" style="width: 100.0%; height: 100.0%;">Nama: Krishalini A/P Ananthan | Lokaliti: Vista Harmoni Blok B | STATUS: ACD</div>`)[0];
+                popup_9d3affd49e85de064653963a43039748.setContent(html_4ea3f2212507801e3bde14514a865924);
+            
+        
+
+        circle_marker_a9871bb71f4dc1d02876c694ff59bad0.bindPopup(popup_9d3affd49e85de064653963a43039748)
+        ;
+
+        
+    
+    
+            var circle_marker_ea6e85d16912583f3310b09f099675f8 = L.circleMarker(
+                [3.205295, 101.6904799],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_8e1f19bbc111d92470a918ac1c0480cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dec96ae07100ea503e59c16ad15ebd3e = $(`<div id="html_dec96ae07100ea503e59c16ad15ebd3e" style="width: 100.0%; height: 100.0%;">Nama: Zaira Nafisa | Lokaliti: Vista Harmoni Blok B | STATUS: ACD</div>`)[0];
+                popup_8e1f19bbc111d92470a918ac1c0480cd.setContent(html_dec96ae07100ea503e59c16ad15ebd3e);
+            
+        
+
+        circle_marker_ea6e85d16912583f3310b09f099675f8.bindPopup(popup_8e1f19bbc111d92470a918ac1c0480cd)
+        ;
+
+        
+    
+    
+            var circle_marker_4a14ad3233fe5563b4ed1486e75951bd = L.circleMarker(
+                [3.205289, 101.690423],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_e15c07b99982197f3b92f9d2a8cd5eb4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f8d0b0c3565e34c9bcce544e75cfd391 = $(`<div id="html_f8d0b0c3565e34c9bcce544e75cfd391" style="width: 100.0%; height: 100.0%;">Nama: Siti Nuramalin binti Mohamad Fuad | Lokaliti: Vista Harmoni Blok B | STATUS: ACD</div>`)[0];
+                popup_e15c07b99982197f3b92f9d2a8cd5eb4.setContent(html_f8d0b0c3565e34c9bcce544e75cfd391);
+            
+        
+
+        circle_marker_4a14ad3233fe5563b4ed1486e75951bd.bindPopup(popup_e15c07b99982197f3b92f9d2a8cd5eb4)
+        ;
+
+        
+    
+    
+            var circle_marker_cc652493a100f3f08eaffc6c4174df73 = L.circleMarker(
+                [3.205314, 101.690504],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_19a67c517a28ca1987ebe4e3c09b07ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e899b268f193c7f48e192e8d3fcb36e5 = $(`<div id="html_e899b268f193c7f48e192e8d3fcb36e5" style="width: 100.0%; height: 100.0%;">Nama: Anis Balqis binti Amirrudin | Lokaliti: Vista Harmoni Blok B | STATUS: ACD</div>`)[0];
+                popup_19a67c517a28ca1987ebe4e3c09b07ef.setContent(html_e899b268f193c7f48e192e8d3fcb36e5);
+            
+        
+
+        circle_marker_cc652493a100f3f08eaffc6c4174df73.bindPopup(popup_19a67c517a28ca1987ebe4e3c09b07ef)
+        ;
+
+        
+    
+    
+            var circle_marker_ed1bd0fa9cd93c2d671831ae5abc372b = L.circleMarker(
+                [3.204672, 101.69175],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_4e486441dba62610a0c9c19f1e4c7292 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9c759f9886d54219e6419818a5ed58e = $(`<div id="html_b9c759f9886d54219e6419818a5ed58e" style="width: 100.0%; height: 100.0%;">Nama: Farha Qisya binti Mohd Nashidi | Lokaliti: Pelangi Kondominium Blok A | STATUS: ACD</div>`)[0];
+                popup_4e486441dba62610a0c9c19f1e4c7292.setContent(html_b9c759f9886d54219e6419818a5ed58e);
+            
+        
+
+        circle_marker_ed1bd0fa9cd93c2d671831ae5abc372b.bindPopup(popup_4e486441dba62610a0c9c19f1e4c7292)
+        ;
+
+        
+    
+    
+            var circle_marker_a2190d6a5f7890f84b489f7eac8326d5 = L.circleMarker(
+                [3.205192, 101.689717],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_20c761bed9595ff923ccb3ca981939ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fcd8f3464a8df1e5fa740de20fdbcea = $(`<div id="html_1fcd8f3464a8df1e5fa740de20fdbcea" style="width: 100.0%; height: 100.0%;">Nama: Anish Vimal | Lokaliti: One Maxim | STATUS: ACD</div>`)[0];
+                popup_20c761bed9595ff923ccb3ca981939ff.setContent(html_1fcd8f3464a8df1e5fa740de20fdbcea);
+            
+        
+
+        circle_marker_a2190d6a5f7890f84b489f7eac8326d5.bindPopup(popup_20c761bed9595ff923ccb3ca981939ff)
+        ;
+
+        
+    
+    
+            var circle_marker_32587ec5a12638e43578408ed6f0639f = L.circleMarker(
+                [3.204513, 101.690137],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_fe50e83cd62364626bc1aec1d3ae94bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5d02ed5d6d386fc916beef1677b8d52 = $(`<div id="html_d5d02ed5d6d386fc916beef1677b8d52" style="width: 100.0%; height: 100.0%;">Nama: Arvindharaj Naidu A/L Nadaraja | Lokaliti: One Maxim | STATUS: ACD</div>`)[0];
+                popup_fe50e83cd62364626bc1aec1d3ae94bc.setContent(html_d5d02ed5d6d386fc916beef1677b8d52);
+            
+        
+
+        circle_marker_32587ec5a12638e43578408ed6f0639f.bindPopup(popup_fe50e83cd62364626bc1aec1d3ae94bc)
+        ;
+
+        
+    
+    
+            var circle_marker_b09d0a441f59b7a905ce915edc116bbc = L.circleMarker(
+                [3.202589, 101.690629],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_3cb13e22b14b7bef08984d01e6978787 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_107940549e9e446001093027bcb28001 = $(`<div id="html_107940549e9e446001093027bcb28001" style="width: 100.0%; height: 100.0%;">Nama: Gandy Setiawan | Lokaliti: M Centura Blok A | STATUS: ACD</div>`)[0];
+                popup_3cb13e22b14b7bef08984d01e6978787.setContent(html_107940549e9e446001093027bcb28001);
+            
+        
+
+        circle_marker_b09d0a441f59b7a905ce915edc116bbc.bindPopup(popup_3cb13e22b14b7bef08984d01e6978787)
+        ;
+
+        
+    
+    
+            var circle_marker_823c9e3aaeac89760f59290fc8b69054 = L.circleMarker(
+                [3.202305, 101.690651],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_0524e97a73bbecbc83e3db1f5ff01e9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b958ec7493f4ba23b1da524c79152b62 = $(`<div id="html_b958ec7493f4ba23b1da524c79152b62" style="width: 100.0%; height: 100.0%;">Nama: Mashafuddin Ahmad Shazali | Lokaliti: M Centura Blok A | STATUS: ACD</div>`)[0];
+                popup_0524e97a73bbecbc83e3db1f5ff01e9f.setContent(html_b958ec7493f4ba23b1da524c79152b62);
+            
+        
+
+        circle_marker_823c9e3aaeac89760f59290fc8b69054.bindPopup(popup_0524e97a73bbecbc83e3db1f5ff01e9f)
+        ;
+
+        
+    
+    
+            var circle_marker_267436d8ca1f04f14f0ee8f468eaaeb8 = L.circleMarker(
+                [3.203468, 101.690519],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_4fe42f8edc7bc8111b58ad9ecb70ad33 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2803aff75e98df193c427f047c27490 = $(`<div id="html_f2803aff75e98df193c427f047c27490" style="width: 100.0%; height: 100.0%;">Nama: Anis Khairunisa | Lokaliti: M Centura Blok B | STATUS: ACD</div>`)[0];
+                popup_4fe42f8edc7bc8111b58ad9ecb70ad33.setContent(html_f2803aff75e98df193c427f047c27490);
+            
+        
+
+        circle_marker_267436d8ca1f04f14f0ee8f468eaaeb8.bindPopup(popup_4fe42f8edc7bc8111b58ad9ecb70ad33)
+        ;
+
+        
+    
+    
+            var circle_marker_c7dccc4b8548fd26b031bf379878fadf = L.circleMarker(
+                [3.207439, 101.690992],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_796936ae460fb58e935b7fb12802af8a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d7c07504c73a0e7c109ba982dce44f6 = $(`<div id="html_1d7c07504c73a0e7c109ba982dce44f6" style="width: 100.0%; height: 100.0%;">Nama: Nurul Nabilah Binti Md Saad | Lokaliti: Maxim CityLight blok C | STATUS: ACD</div>`)[0];
+                popup_796936ae460fb58e935b7fb12802af8a.setContent(html_1d7c07504c73a0e7c109ba982dce44f6);
+            
+        
+
+        circle_marker_c7dccc4b8548fd26b031bf379878fadf.bindPopup(popup_796936ae460fb58e935b7fb12802af8a)
+        ;
+
+        
+    
+    
+            var circle_marker_d03caa8859404a4b11d7e2f82d415bb4 = L.circleMarker(
+                [3.206658, 101.691066],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_ae6059bb6776c46e48979ffa4ed46890 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6be54aaa20e25ab4ffa0c8b403c7d99 = $(`<div id="html_a6be54aaa20e25ab4ffa0c8b403c7d99" style="width: 100.0%; height: 100.0%;">Nama: LIM TECK SIANG | Lokaliti: Maxim CityLight Blok D | STATUS: ACD</div>`)[0];
+                popup_ae6059bb6776c46e48979ffa4ed46890.setContent(html_a6be54aaa20e25ab4ffa0c8b403c7d99);
+            
+        
+
+        circle_marker_d03caa8859404a4b11d7e2f82d415bb4.bindPopup(popup_ae6059bb6776c46e48979ffa4ed46890)
+        ;
+
+        
+    
+    
+            var circle_marker_6c6dd6c01f01b97591ba0f9d8cc021bd = L.circleMarker(
+                [3.206615, 101.690852],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_0a67e1256c5338affd43afec72396498 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_994de0e6beec3f2154e7fce132a5f883 = $(`<div id="html_994de0e6beec3f2154e7fce132a5f883" style="width: 100.0%; height: 100.0%;">Nama: WAN MOHAMAD AZIZUDDIN BIN WAN MOHD ADNAN | Lokaliti: Maxim CityLight Blok D | STATUS: ACD</div>`)[0];
+                popup_0a67e1256c5338affd43afec72396498.setContent(html_994de0e6beec3f2154e7fce132a5f883);
+            
+        
+
+        circle_marker_6c6dd6c01f01b97591ba0f9d8cc021bd.bindPopup(popup_0a67e1256c5338affd43afec72396498)
+        ;
+
+        
+    
+    
+            var circle_marker_121ce8a5e6b5f9074d1a74bb97d4af82 = L.circleMarker(
+                [3.207433, 101.691731],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_d446d27939753cc0d3ae3a17d384b499 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_842d637b20ddc4781773c7eb26883e50 = $(`<div id="html_842d637b20ddc4781773c7eb26883e50" style="width: 100.0%; height: 100.0%;">Nama: FARADILA IZHAM BINTI ABDUL HAMID | Lokaliti: Maxim CityLight blok E | STATUS: ACD</div>`)[0];
+                popup_d446d27939753cc0d3ae3a17d384b499.setContent(html_842d637b20ddc4781773c7eb26883e50);
+            
+        
+
+        circle_marker_121ce8a5e6b5f9074d1a74bb97d4af82.bindPopup(popup_d446d27939753cc0d3ae3a17d384b499)
+        ;
+
+        
+    
+    
+            var circle_marker_f46e3f3d0e9a1633b966d2d1ca0e8a59 = L.circleMarker(
+                [3.207058, 101.691645],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_f16718ac426ae069f85464f6a99f60b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a70e4e49ca3f5e037a53d65050ad8337 = $(`<div id="html_a70e4e49ca3f5e037a53d65050ad8337" style="width: 100.0%; height: 100.0%;">Nama: AMIRA SYAZLIANA ESLYA BINTI ABDULLAH | Lokaliti: Maxim CityLight blok E | STATUS: ACD</div>`)[0];
+                popup_f16718ac426ae069f85464f6a99f60b8.setContent(html_a70e4e49ca3f5e037a53d65050ad8337);
+            
+        
+
+        circle_marker_f46e3f3d0e9a1633b966d2d1ca0e8a59.bindPopup(popup_f16718ac426ae069f85464f6a99f60b8)
+        ;
+
+        
+    
+    
+            var circle_marker_688179a1a83b4c276eb29f1f437b7f4d = L.circleMarker(
+                [3.207343, 101.691865],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_7498d3075cbecd2d2469f60ebc8892c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37e9cdbcd163b26d7e38cd3f55ccb8f1 = $(`<div id="html_37e9cdbcd163b26d7e38cd3f55ccb8f1" style="width: 100.0%; height: 100.0%;">Nama: SITI NUR FARHANA BINTI ROSLE | Lokaliti: Maxim CityLight blok E | STATUS: ACD</div>`)[0];
+                popup_7498d3075cbecd2d2469f60ebc8892c1.setContent(html_37e9cdbcd163b26d7e38cd3f55ccb8f1);
+            
+        
+
+        circle_marker_688179a1a83b4c276eb29f1f437b7f4d.bindPopup(popup_7498d3075cbecd2d2469f60ebc8892c1)
+        ;
+
+        
+    
+    
+            var circle_marker_7989f96f55b2e602d1c2144b6a1d330a = L.circleMarker(
+                [3.20745, 101.690294],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_0cf1439c7564721dd5e2f095c367a9f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3e6d422692638d1656e9230d4446ac06 = $(`<div id="html_3e6d422692638d1656e9230d4446ac06" style="width: 100.0%; height: 100.0%;">Nama: NOM BINTI SALIH | Lokaliti: Maxim CityLight blok A | STATUS: ACD</div>`)[0];
+                popup_0cf1439c7564721dd5e2f095c367a9f7.setContent(html_3e6d422692638d1656e9230d4446ac06);
+            
+        
+
+        circle_marker_7989f96f55b2e602d1c2144b6a1d330a.bindPopup(popup_0cf1439c7564721dd5e2f095c367a9f7)
+        ;
+
+        
+    
+    
+            var circle_marker_654160f1cf1409b443ff45ccc3d9148d = L.circleMarker(
+                [3.201935, 101.688468],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd);
+        
+    
+        var popup_40b9396d72a82b906359f44167d6381b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cfb0bd7947cd95a679236ea10de09e09 = $(`<div id="html_cfb0bd7947cd95a679236ea10de09e09" style="width: 100.0%; height: 100.0%;">Nama: LESLY LEON LEE | Lokaliti: Sentul Point Suite | STATUS: ACD</div>`)[0];
+                popup_40b9396d72a82b906359f44167d6381b.setContent(html_cfb0bd7947cd95a679236ea10de09e09);
+            
+        
+
+        circle_marker_654160f1cf1409b443ff45ccc3d9148d.bindPopup(popup_40b9396d72a82b906359f44167d6381b)
+        ;
+
+        
+    
+    
+            marker_cluster_1e4f7d1bcabbbdddec83f94ffdd05bcd.addTo(feature_group_ccadb2e50dda07c16749d61f82945411);
+        
+    
+            feature_group_ccadb2e50dda07c16749d61f82945411.addTo(map_608a24bdf525e350ceec1b95cbb8a6e6);
+        
+    
+            var feature_group_b394000a8b803aa57fb957e0612c6f3c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_c767f96f11970d4ac9419332abbaea8b = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_22c5adcb3d453a449e65dbd14decfb14 = L.circleMarker(
+                [3.208908, 101.690566],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_16fd0248df100ad9266ca287905077b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6b4ec61c843b3765d833ac4cb98f9480 = $(`<div id="html_6b4ec61c843b3765d833ac4cb98f9480" style="width: 100.0%; height: 100.0%;">Nama: Muhammad zamir firdaus bin azrul Hisham  | Lokaliti: A 17 05 sky awani residence batu muda  | STATUS: PCD KK</div>`)[0];
+                popup_16fd0248df100ad9266ca287905077b4.setContent(html_6b4ec61c843b3765d833ac4cb98f9480);
+            
+        
+
+        circle_marker_22c5adcb3d453a449e65dbd14decfb14.bindPopup(popup_16fd0248df100ad9266ca287905077b4)
+        ;
+
+        
+    
+    
+            var circle_marker_9439b03e3ee0e03f89748bbf78c248af = L.circleMarker(
+                [3.20496, 101.689952],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_057ddfca21b37372f1e6f6df4377f678 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7c0931598ec881e0fac15009848954ba = $(`<div id="html_7c0931598ec881e0fac15009848954ba" style="width: 100.0%; height: 100.0%;">Nama: Habibah aishah  | Lokaliti: Block A 21 11 one maxim jalan pelangi 2 sentul pasar  | STATUS: PCD KK</div>`)[0];
+                popup_057ddfca21b37372f1e6f6df4377f678.setContent(html_7c0931598ec881e0fac15009848954ba);
+            
+        
+
+        circle_marker_9439b03e3ee0e03f89748bbf78c248af.bindPopup(popup_057ddfca21b37372f1e6f6df4377f678)
+        ;
+
+        
+    
+    
+            var circle_marker_deb5611411319bd10396e1f4f8dbf127 = L.circleMarker(
+                [3.210061, 101.682132],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_f9471e14b8b6f1689d593f9988b41ab7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f027c4fbb462564344f5106a05b1571 = $(`<div id="html_6f027c4fbb462564344f5106a05b1571" style="width: 100.0%; height: 100.0%;">Nama: MUHAMMAD AAZAD IRSYAD BIN MOHD HAFIZ  | Lokaliti: B19-03 BLOK B SKY AWANI 2  | STATUS: PCD KK</div>`)[0];
+                popup_f9471e14b8b6f1689d593f9988b41ab7.setContent(html_6f027c4fbb462564344f5106a05b1571);
+            
+        
+
+        circle_marker_deb5611411319bd10396e1f4f8dbf127.bindPopup(popup_f9471e14b8b6f1689d593f9988b41ab7)
+        ;
+
+        
+    
+    
+            var circle_marker_ae69a04f801ee4a593f6a1d1d27ca5bd = L.circleMarker(
+                [3.201196, 101.688315],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_6dfc97e0630eee82f33216aa6b2ca509 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6665f98f81a5d631762eaa7f25ddeee = $(`<div id="html_c6665f98f81a5d631762eaa7f25ddeee" style="width: 100.0%; height: 100.0%;">Nama: Mohd aiman lee | Lokaliti: Sentul point  | STATUS: PCD KK</div>`)[0];
+                popup_6dfc97e0630eee82f33216aa6b2ca509.setContent(html_c6665f98f81a5d631762eaa7f25ddeee);
+            
+        
+
+        circle_marker_ae69a04f801ee4a593f6a1d1d27ca5bd.bindPopup(popup_6dfc97e0630eee82f33216aa6b2ca509)
+        ;
+
+        
+    
+    
+            var circle_marker_168e7f190e779d89373823348c5d5b20 = L.circleMarker(
+                [4.201176, 102.688315],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_2df09a1aa0a770ecb2b3e3171fa20d7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3775129dbde1c6b93e94ed3fd51dc9ad = $(`<div id="html_3775129dbde1c6b93e94ed3fd51dc9ad" style="width: 100.0%; height: 100.0%;">Nama: Nur syahidah Binti Mohd lee | Lokaliti: Sentul point | STATUS: PCD KK</div>`)[0];
+                popup_2df09a1aa0a770ecb2b3e3171fa20d7b.setContent(html_3775129dbde1c6b93e94ed3fd51dc9ad);
+            
+        
+
+        circle_marker_168e7f190e779d89373823348c5d5b20.bindPopup(popup_2df09a1aa0a770ecb2b3e3171fa20d7b)
+        ;
+
+        
+    
+    
+            var circle_marker_91872c117b208f5b8585a075052d40fd = L.circleMarker(
+                [3.203775, 101.690799],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_4a6024325c3fe39a7e6a70124e2ff9f6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c497d4c52dfceeb581e785d3c75edd88 = $(`<div id="html_c497d4c52dfceeb581e785d3c75edd88" style="width: 100.0%; height: 100.0%;">Nama: Muhammad halim bin kamaria | Lokaliti: A-45-02, residents m centura,  | STATUS: PCD KK</div>`)[0];
+                popup_4a6024325c3fe39a7e6a70124e2ff9f6.setContent(html_c497d4c52dfceeb581e785d3c75edd88);
+            
+        
+
+        circle_marker_91872c117b208f5b8585a075052d40fd.bindPopup(popup_4a6024325c3fe39a7e6a70124e2ff9f6)
+        ;
+
+        
+    
+    
+            var circle_marker_d3936c548fc27f3e9287a687d3d0156f = L.circleMarker(
+                [3.205747, 101.692877],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_b2c7fd3fef4728741ee6be089377448c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e63369d99a5e679b683bc126a188ffb3 = $(`<div id="html_e63369d99a5e679b683bc126a188ffb3" style="width: 100.0%; height: 100.0%;">Nama: Rauhana binti Ismail | Lokaliti: No 19 jalan pelangi 7 Taman pelangi sentul | STATUS: PCD KK</div>`)[0];
+                popup_b2c7fd3fef4728741ee6be089377448c.setContent(html_e63369d99a5e679b683bc126a188ffb3);
+            
+        
+
+        circle_marker_d3936c548fc27f3e9287a687d3d0156f.bindPopup(popup_b2c7fd3fef4728741ee6be089377448c)
+        ;
+
+        
+    
+    
+            var circle_marker_2792666f5b3dbcdc25c10c1f8b90942a = L.circleMarker(
+                [3.195487, 101.689637],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_527533655c3cf07b7d9a561bbe013f72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3136c92d2512aef80abfdd1d2afe3735 = $(`<div id="html_3136c92d2512aef80abfdd1d2afe3735" style="width: 100.0%; height: 100.0%;">Nama: Mohd Rudzuan bin razali | Lokaliti: 13 jalan sentul sehaluan , taman kosmo jaya 51100 kl | STATUS: PCD KK</div>`)[0];
+                popup_527533655c3cf07b7d9a561bbe013f72.setContent(html_3136c92d2512aef80abfdd1d2afe3735);
+            
+        
+
+        circle_marker_2792666f5b3dbcdc25c10c1f8b90942a.bindPopup(popup_527533655c3cf07b7d9a561bbe013f72)
+        ;
+
+        
+    
+    
+            var circle_marker_9e40b117c5fbd66b4714a923981b79ab = L.circleMarker(
+                [3.1879109, 101.696866],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_07e6461124e76a0e81fee03e6b083e52 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_82ccbb1cf16a34d11d07726352f71334 = $(`<div id="html_82ccbb1cf16a34d11d07726352f71334" style="width: 100.0%; height: 100.0%;">Nama: LIM TEE LIANG | Lokaliti: 85-00-16 BLOCK 85 , BANDAR BARU SENTUL, 51000 KUALA LUMPUR | STATUS: PCD KK</div>`)[0];
+                popup_07e6461124e76a0e81fee03e6b083e52.setContent(html_82ccbb1cf16a34d11d07726352f71334);
+            
+        
+
+        circle_marker_9e40b117c5fbd66b4714a923981b79ab.bindPopup(popup_07e6461124e76a0e81fee03e6b083e52)
+        ;
+
+        
+    
+    
+            var circle_marker_2d64baca6946338d976a242508e6174b = L.circleMarker(
+                [3.185571, 101.692562],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_c767f96f11970d4ac9419332abbaea8b);
+        
+    
+        var popup_65573197308c9f4914b04efab1f2c900 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9b7ab6765480ec9c1cb486e666b3670 = $(`<div id="html_b9b7ab6765480ec9c1cb486e666b3670" style="width: 100.0%; height: 100.0%;">Nama: NUR SAKINAH MAISARAH BINTI KHAIRUL FITRI | Lokaliti: 32, JLN 11/48, TAMAN DATO SENU, SENTUL 51000, KUALA LUMPUR | STATUS: PCD KK</div>`)[0];
+                popup_65573197308c9f4914b04efab1f2c900.setContent(html_b9b7ab6765480ec9c1cb486e666b3670);
+            
+        
+
+        circle_marker_2d64baca6946338d976a242508e6174b.bindPopup(popup_65573197308c9f4914b04efab1f2c900)
+        ;
+
+        
+    
+    
+            marker_cluster_c767f96f11970d4ac9419332abbaea8b.addTo(feature_group_b394000a8b803aa57fb957e0612c6f3c);
+        
+    
+            feature_group_b394000a8b803aa57fb957e0612c6f3c.addTo(map_608a24bdf525e350ceec1b95cbb8a6e6);
+        
+    
+            var feature_group_f93dfe8fb3a38057c6548acd0d5bed2f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_3e34bab6b9f2887b14789844d2746f63 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_4df276134fe6f4867a230b45ce647807 = L.circleMarker(
+                [3.205204, 101.690509],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3e34bab6b9f2887b14789844d2746f63);
+        
+    
+        var popup_2f63e9a3bf7ee80aeb4be6d8b06cef9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0e335ccdc369212f38f33d6de7d6558 = $(`<div id="html_b0e335ccdc369212f38f33d6de7d6558" style="width: 100.0%; height: 100.0%;">Nama: Case | Lokaliti: Vista Harmoni | STATUS: Case</div>`)[0];
+                popup_2f63e9a3bf7ee80aeb4be6d8b06cef9f.setContent(html_b0e335ccdc369212f38f33d6de7d6558);
+            
+        
+
+        circle_marker_4df276134fe6f4867a230b45ce647807.bindPopup(popup_2f63e9a3bf7ee80aeb4be6d8b06cef9f)
+        ;
+
+        
+    
+    
+            marker_cluster_3e34bab6b9f2887b14789844d2746f63.addTo(feature_group_f93dfe8fb3a38057c6548acd0d5bed2f);
+        
+    
+            feature_group_f93dfe8fb3a38057c6548acd0d5bed2f.addTo(map_608a24bdf525e350ceec1b95cbb8a6e6);
+        
+    
+            var layer_control_4d54efb6c84c3f43983a9bc0e8fe7024_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_a7883058198c90dd48d47bc093bf60a4,
+                },
+                overlays :  {
+                    "STATUS PCD" : feature_group_8676c1d3c853cb5ad9fdf4315a220600,
+                    "STATUS ACD" : feature_group_ccadb2e50dda07c16749d61f82945411,
+                    "STATUS PCD KK" : feature_group_b394000a8b803aa57fb957e0612c6f3c,
+                    "STATUS Case" : feature_group_f93dfe8fb3a38057c6548acd0d5bed2f,
+                },
+            };
+            let layer_control_4d54efb6c84c3f43983a9bc0e8fe7024 = L.control.layers(
+                layer_control_4d54efb6c84c3f43983a9bc0e8fe7024_layers.base_layers,
+                layer_control_4d54efb6c84c3f43983a9bc0e8fe7024_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_608a24bdf525e350ceec1b95cbb8a6e6);
+
+        
+</script>
+</html>
